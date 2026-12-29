@@ -1,0 +1,184 @@
+# ---- New Star Construction: performance + SEO rules (Apache / LiteSpeed) ----
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+RewriteEngine On
+
+# One-hop canonical redirect: force https AND non-www together (avoids chained redirects)
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://newstarconstruction.in%{REQUEST_URI} [L,R=301]
+
+# Root hub pages (15 Dec 2026): folder URLs redirect to root hub files,
+# so links work even if a folder index.html is missing on the server
+RewriteRule ^blog/?$ /blog.html [R=301,L]
+RewriteRule ^blog/index\.html$ /blog.html [R=301,L]
+RewriteRule ^areas/?$ /areas.html [R=301,L]
+RewriteRule ^areas/index\.html$ /areas.html [R=301,L]
+RewriteRule ^compare/?$ /compare.html [R=301,L]
+RewriteRule ^compare/index\.html$ /compare.html [R=301,L]
+
+# Legacy URLs
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteRule ^home\.html$ / [R=301,L]
+RewriteRule ^links\.html$ / [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)id=1(&|$)
+RewriteRule ^blog-details\.html$ /blog/how-centering-supports-major-construction-projects.html? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)id=2(&|$)
+RewriteRule ^blog-details\.html$ /blog/evolution-of-scaffolding-traditional-to-modern.html? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)id=3(&|$)
+RewriteRule ^blog-details\.html$ /blog/choosing-materials-for-luxury-villa-construction.html? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)id=4(&|$)
+RewriteRule ^blog-details\.html$ /blog/key-steps-in-end-to-end-home-building.html? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)id=5(&|$)
+RewriteRule ^blog-details\.html$ /blog/top-3-building-contractors-in-pondicherry.html? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)id=6(&|$)
+RewriteRule ^blog-details\.html$ /blog/pondicherry-construction-companies-near-me.html? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)id=7(&|$)
+RewriteRule ^blog-details\.html$ /blog/cement-and-steel-price-in-pondicherry.html? [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)id=8(&|$)
+RewriteRule ^blog-details\.html$ /blog/m-sand-vs-river-sand.html? [R=301,L]
+RewriteRule ^blog-details\.html$ /blog/ [R=301,L]
+
+
+# Removed pages (2026-12-10): 301 to closest kept page
+RewriteRule ^guides/construction-faq-pondicherry\.html$ /contact.html [R=301,L]
+RewriteRule ^guides/house-construction-cost-pondicherry-what-affects-it\.html$ /residential-construction.html [R=301,L]
+RewriteRule ^guides/how-long-does-it-take-to-build-a-house-in-pondicherry\.html$ /residential-construction.html [R=301,L]
+RewriteRule ^guides/building-approval-process-puducherry-overview\.html$ /building-approvals.html [R=301,L]
+RewriteRule ^guides/index\.html$ / [R=301,L]
+RewriteRule ^areas/building-approvals-in-ariyankuppam\.html$ /building-approvals.html [R=301,L]
+RewriteRule ^areas/building-approvals-in-auroville\.html$ /building-approvals.html [R=301,L]
+RewriteRule ^areas/building-approvals-in-bahour\.html$ /building-approvals.html [R=301,L]
+RewriteRule ^areas/building-approvals-in-cuddalore\.html$ /building-approvals.html [R=301,L]
+RewriteRule ^areas/building-approvals-in-kalapet\.html$ /building-approvals.html [R=301,L]
+RewriteRule ^areas/building-approvals-in-kuilapalayam\.html$ /building-approvals.html [R=301,L]
+RewriteRule ^areas/building-approvals-in-lawspet\.html$ /building-approvals.html [R=301,L]
+RewriteRule ^areas/building-approvals-in-ozhukarai\.html$ /building-approvals.html [R=301,L]
+RewriteRule ^areas/building-approvals-in-reddiyarpalayam\.html$ /building-approvals.html [R=301,L]
+RewriteRule ^areas/building-approvals-in-thattanchavady\.html$ /building-approvals.html [R=301,L]
+RewriteRule ^areas/building-approvals-in-tindivanam\.html$ /building-approvals.html [R=301,L]
+RewriteRule ^areas/building-approvals-in-villianur\.html$ /building-approvals.html [R=301,L]
+RewriteRule ^areas/building-approvals-in-villupuram\.html$ /building-approvals.html [R=301,L]
+RewriteRule ^compare/turnkey-vs-labour-contract-vs-material-and-labour\.html$ /compare/ [R=301,L]
+RewriteRule ^compare/renovate-vs-rebuild-old-house-pondicherry\.html$ /compare/ [R=301,L]
+RewriteRule ^compare/red-brick-vs-fly-ash-brick-vs-aac-block\.html$ /compare/ [R=301,L]
+RewriteRule ^compare/m-sand-vs-river-sand\.html$ /compare/ [R=301,L]
+RewriteRule ^compare/rcc-framed-vs-load-bearing-construction\.html$ /compare/ [R=301,L]
+RewriteRule ^compare/fixed-price-vs-cost-plus-construction-contract\.html$ /compare/ [R=301,L]
+
+# Removed keyword location pages (2026-12-12): 301 to matching service page
+RewriteRule ^areas/residential-construction-in-ariyankuppam\.html$ /residential-construction.html [R=301,L]
+RewriteRule ^areas/residential-construction-in-auroville\.html$ /residential-construction.html [R=301,L]
+RewriteRule ^areas/residential-construction-in-bahour\.html$ /residential-construction.html [R=301,L]
+RewriteRule ^areas/residential-construction-in-cuddalore\.html$ /residential-construction.html [R=301,L]
+RewriteRule ^areas/residential-construction-in-kalapet\.html$ /residential-construction.html [R=301,L]
+RewriteRule ^areas/residential-construction-in-kuilapalayam\.html$ /residential-construction.html [R=301,L]
+RewriteRule ^areas/residential-construction-in-lawspet\.html$ /residential-construction.html [R=301,L]
+RewriteRule ^areas/residential-construction-in-ozhukarai\.html$ /residential-construction.html [R=301,L]
+RewriteRule ^areas/residential-construction-in-reddiyarpalayam\.html$ /residential-construction.html [R=301,L]
+RewriteRule ^areas/residential-construction-in-thattanchavady\.html$ /residential-construction.html [R=301,L]
+RewriteRule ^areas/residential-construction-in-tindivanam\.html$ /residential-construction.html [R=301,L]
+RewriteRule ^areas/residential-construction-in-villianur\.html$ /residential-construction.html [R=301,L]
+RewriteRule ^areas/residential-construction-in-villupuram\.html$ /residential-construction.html [R=301,L]
+RewriteRule ^areas/commercial-construction-in-ariyankuppam\.html$ /commercial-construction.html [R=301,L]
+RewriteRule ^areas/commercial-construction-in-auroville\.html$ /commercial-construction.html [R=301,L]
+RewriteRule ^areas/commercial-construction-in-bahour\.html$ /commercial-construction.html [R=301,L]
+RewriteRule ^areas/commercial-construction-in-cuddalore\.html$ /commercial-construction.html [R=301,L]
+RewriteRule ^areas/commercial-construction-in-kalapet\.html$ /commercial-construction.html [R=301,L]
+RewriteRule ^areas/commercial-construction-in-kuilapalayam\.html$ /commercial-construction.html [R=301,L]
+RewriteRule ^areas/commercial-construction-in-lawspet\.html$ /commercial-construction.html [R=301,L]
+RewriteRule ^areas/commercial-construction-in-ozhukarai\.html$ /commercial-construction.html [R=301,L]
+RewriteRule ^areas/commercial-construction-in-reddiyarpalayam\.html$ /commercial-construction.html [R=301,L]
+RewriteRule ^areas/commercial-construction-in-thattanchavady\.html$ /commercial-construction.html [R=301,L]
+RewriteRule ^areas/commercial-construction-in-tindivanam\.html$ /commercial-construction.html [R=301,L]
+RewriteRule ^areas/commercial-construction-in-villianur\.html$ /commercial-construction.html [R=301,L]
+RewriteRule ^areas/commercial-construction-in-villupuram\.html$ /commercial-construction.html [R=301,L]
+RewriteRule ^areas/design-and-planning-in-ariyankuppam\.html$ /design-and-planning.html [R=301,L]
+RewriteRule ^areas/design-and-planning-in-auroville\.html$ /design-and-planning.html [R=301,L]
+RewriteRule ^areas/design-and-planning-in-bahour\.html$ /design-and-planning.html [R=301,L]
+RewriteRule ^areas/design-and-planning-in-cuddalore\.html$ /design-and-planning.html [R=301,L]
+RewriteRule ^areas/design-and-planning-in-kalapet\.html$ /design-and-planning.html [R=301,L]
+RewriteRule ^areas/design-and-planning-in-kuilapalayam\.html$ /design-and-planning.html [R=301,L]
+RewriteRule ^areas/design-and-planning-in-lawspet\.html$ /design-and-planning.html [R=301,L]
+RewriteRule ^areas/design-and-planning-in-ozhukarai\.html$ /design-and-planning.html [R=301,L]
+RewriteRule ^areas/design-and-planning-in-reddiyarpalayam\.html$ /design-and-planning.html [R=301,L]
+RewriteRule ^areas/design-and-planning-in-thattanchavady\.html$ /design-and-planning.html [R=301,L]
+RewriteRule ^areas/design-and-planning-in-tindivanam\.html$ /design-and-planning.html [R=301,L]
+RewriteRule ^areas/design-and-planning-in-villianur\.html$ /design-and-planning.html [R=301,L]
+RewriteRule ^areas/design-and-planning-in-villupuram\.html$ /design-and-planning.html [R=301,L]
+RewriteRule ^areas/general-contracting-in-ariyankuppam\.html$ /general-contracting.html [R=301,L]
+RewriteRule ^areas/general-contracting-in-auroville\.html$ /general-contracting.html [R=301,L]
+RewriteRule ^areas/general-contracting-in-bahour\.html$ /general-contracting.html [R=301,L]
+RewriteRule ^areas/general-contracting-in-cuddalore\.html$ /general-contracting.html [R=301,L]
+RewriteRule ^areas/general-contracting-in-kalapet\.html$ /general-contracting.html [R=301,L]
+RewriteRule ^areas/general-contracting-in-kuilapalayam\.html$ /general-contracting.html [R=301,L]
+RewriteRule ^areas/general-contracting-in-lawspet\.html$ /general-contracting.html [R=301,L]
+RewriteRule ^areas/general-contracting-in-ozhukarai\.html$ /general-contracting.html [R=301,L]
+RewriteRule ^areas/general-contracting-in-reddiyarpalayam\.html$ /general-contracting.html [R=301,L]
+RewriteRule ^areas/general-contracting-in-thattanchavady\.html$ /general-contracting.html [R=301,L]
+RewriteRule ^areas/general-contracting-in-tindivanam\.html$ /general-contracting.html [R=301,L]
+RewriteRule ^areas/general-contracting-in-villianur\.html$ /general-contracting.html [R=301,L]
+RewriteRule ^areas/general-contracting-in-villupuram\.html$ /general-contracting.html [R=301,L]
+RewriteRule ^areas/interior-decoration-in-ariyankuppam\.html$ /interior-decoration.html [R=301,L]
+RewriteRule ^areas/interior-decoration-in-auroville\.html$ /interior-decoration.html [R=301,L]
+RewriteRule ^areas/interior-decoration-in-bahour\.html$ /interior-decoration.html [R=301,L]
+RewriteRule ^areas/interior-decoration-in-cuddalore\.html$ /interior-decoration.html [R=301,L]
+RewriteRule ^areas/interior-decoration-in-kalapet\.html$ /interior-decoration.html [R=301,L]
+RewriteRule ^areas/interior-decoration-in-kuilapalayam\.html$ /interior-decoration.html [R=301,L]
+RewriteRule ^areas/interior-decoration-in-lawspet\.html$ /interior-decoration.html [R=301,L]
+RewriteRule ^areas/interior-decoration-in-ozhukarai\.html$ /interior-decoration.html [R=301,L]
+RewriteRule ^areas/interior-decoration-in-reddiyarpalayam\.html$ /interior-decoration.html [R=301,L]
+RewriteRule ^areas/interior-decoration-in-thattanchavady\.html$ /interior-decoration.html [R=301,L]
+RewriteRule ^areas/interior-decoration-in-tindivanam\.html$ /interior-decoration.html [R=301,L]
+RewriteRule ^areas/interior-decoration-in-villianur\.html$ /interior-decoration.html [R=301,L]
+RewriteRule ^areas/interior-decoration-in-villupuram\.html$ /interior-decoration.html [R=301,L]
+RewriteRule ^areas/repair-and-finishing-in-ariyankuppam\.html$ /repair-and-finishing.html [R=301,L]
+RewriteRule ^areas/repair-and-finishing-in-auroville\.html$ /repair-and-finishing.html [R=301,L]
+RewriteRule ^areas/repair-and-finishing-in-bahour\.html$ /repair-and-finishing.html [R=301,L]
+RewriteRule ^areas/repair-and-finishing-in-cuddalore\.html$ /repair-and-finishing.html [R=301,L]
+RewriteRule ^areas/repair-and-finishing-in-kalapet\.html$ /repair-and-finishing.html [R=301,L]
+RewriteRule ^areas/repair-and-finishing-in-kuilapalayam\.html$ /repair-and-finishing.html [R=301,L]
+RewriteRule ^areas/repair-and-finishing-in-lawspet\.html$ /repair-and-finishing.html [R=301,L]
+RewriteRule ^areas/repair-and-finishing-in-ozhukarai\.html$ /repair-and-finishing.html [R=301,L]
+RewriteRule ^areas/repair-and-finishing-in-reddiyarpalayam\.html$ /repair-and-finishing.html [R=301,L]
+RewriteRule ^areas/repair-and-finishing-in-thattanchavady\.html$ /repair-and-finishing.html [R=301,L]
+RewriteRule ^areas/repair-and-finishing-in-tindivanam\.html$ /repair-and-finishing.html [R=301,L]
+RewriteRule ^areas/repair-and-finishing-in-villianur\.html$ /repair-and-finishing.html [R=301,L]
+RewriteRule ^areas/repair-and-finishing-in-villupuram\.html$ /repair-and-finishing.html [R=301,L]
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/ld+json image/svg+xml text/plain application/xml text/xml
+</IfModule>
+<IfModule mod_brotli.c>
+AddOutputFilterByType BROTLI_COMPRESS text/html text/css application/javascript application/json image/svg+xml text/plain application/xml
+</IfModule>
+
+# Long cache for static files (CSS/JS links carry ?v= so they refresh when changed)
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType text/html "access plus 10 minutes"
+ExpiresByType application/xml "access plus 1 hour"
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\.(webp|jpg|jpeg|png|svg|woff2|css|js)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+<FilesMatch "^(llms|robots)\.txt$">
+Header set Content-Type "text/plain; charset=utf-8"
+</FilesMatch>
+</IfModule>
+AddType font/woff2 .woff2
+AddType image/webp .webp
